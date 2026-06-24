@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(update-config)",
+      "Bash(npx --version)",
+      "Bash(timeout 5 npx -y git+https://github.com/anthropics/mcp-servers.git#HEAD src/notion)",
+      "Bash(npx -y git+https://github.com/anthropics/mcp-servers.git#HEAD src/notion --help)",
+      "Bash(npm search *)",
+      "Bash(pkill -9 -f \"claude\")",
+      "Bash(kill -9 52230)",
+      "Bash(claude mcp *)",
+      "Bash(echo \"---EXIT:$?---\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('mcpServers',{}\\),indent=2,ensure_ascii=False\\)\\)\")",
+      "Bash(python3 -c ' *)",
+      "WebSearch",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "mcp__plugin_playwright_playwright__browser_click",
+      "mcp__plugin_playwright_playwright__browser_type",
+      "mcp__plugin_playwright_playwright__browser_press_key",
+      "mcp__plugin_playwright_playwright__browser_wait_for",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "mcp__plugin_playwright_playwright__browser_run_code_unsafe",
+      "mcp__plugin_playwright_playwright__browser_close",
+      "Bash(sudo tccutil reset ScreenRecording)",
+      "Bash(open *)",
+      "Bash(cat)",
+      "Bash(osascript /tmp/add_claude_permission.applescript)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__notion__notion-search",
+      "mcp__notion__notion-fetch",
+      "mcp__notion__notion-create-pages",
+      "Bash(git init *)",
+      "Bash(gh repo *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}

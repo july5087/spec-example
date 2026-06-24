@@ -1,0 +1,9 @@
+{
+  "enabledMcpjsonServers": [
+    "notion"
+  ],
+  "enabledPlugins": {
+    "context7@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true
+  }
+}
