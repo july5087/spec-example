@@ -2,48 +2,114 @@
 
 ## Location
 
-- **Tracker**: GitHub Issues
-- **Repository**: https://github.com/july5087/spec-example
-- **External PRs as requests**: Yes
+- **Tracker**: Local markdown (`.scratch/` directory)
+- **Issue format**: Markdown files in `.scratch/<feature-name>/` folders
+- **No external PRs**: Not applicable (local-only tracker)
 
-Issues live in GitHub Issues for this repository. The `/triage` skill will process both GitHub Issues and external PRs as request surfaces, running them through the same label states.
+Issues live as markdown files under `.scratch/` in this repository. Each feature or issue gets its own folder with a markdown file inside.
+
+## Directory structure
+
+```
+.scratch/
+├── feature-bidhub-mvp/
+│   └── README.md (issue details)
+├── ux-improvement/
+│   └── README.md
+└── bug-ppt-generation/
+    └── README.md
+```
 
 ## How skills use this
 
-- `to-issues`: Creates issues in GitHub Issues via `gh issue create`
-- `to-prd`: Publishes PRDs as GitHub Issues with `ready-for-agent` label
-- `triage`: Labels and processes incoming issues and external PRs
-- `qa`: Reads issues to understand feature context and test requirements
+- `to-issues`: Creates new `.scratch/<feature>/README.md` files via markdown
+- `triage`: Updates triage labels in frontmatter (YAML)
+- `to-prd`: Publishes PRD as `.scratch/prd-<name>/README.md`
+- `qa`: Reads issues from `.scratch/` to understand features
+
+## Issue format
+
+Each `.scratch/<feature>/README.md` file includes YAML frontmatter with metadata:
+
+```markdown
+---
+title: Feature title
+status: needs-triage
+labels: [needs-triage]
+created_at: 2026-06-24
+updated_at: 2026-06-24
+---
+
+## Description
+Issue details here...
+
+## Acceptance Criteria
+- Criterion 1
+- Criterion 2
+
+## Implementation Notes
+Any relevant technical notes...
+```
+
+## Labels in local markdown
+
+Labels are stored in YAML frontmatter:
+- `needs-triage` — maintainer needs to evaluate
+- `needs-info` — waiting on reporter
+- `ready-for-agent` — fully specified, agent-ready
+- `ready-for-human` — needs human implementation
+- `wontfix` — will not be actioned
 
 ## Workflow
 
 **Creating an issue**:
 ```bash
-gh issue create --title "Issue title" --body "Issue description"
+mkdir -p .scratch/my-feature
+cat > .scratch/my-feature/README.md << 'EOF'
+---
+title: My Feature
+status: needs-triage
+labels: [needs-triage]
+created_at: 2026-06-24
+---
+
+## Description
+Feature description here...
+
+## Acceptance Criteria
+- Criterion 1
+EOF
 ```
 
-**Adding labels**:
+**Updating labels**:
+Edit the YAML frontmatter in the `.scratch/<feature>/README.md` file directly:
+```yaml
+labels: [ready-for-agent]
+status: ready-for-agent
+```
+
+**Converting to ready-for-agent**:
 ```bash
-gh issue edit <issue-number> --add-label "ready-for-agent"
+# Update status in .scratch/feature/README.md
+status: ready-for-agent
+labels: [ready-for-agent]
 ```
 
-**Viewing issues**:
+## Benefits of local markdown
+
+- ✅ Version controlled in git (full history)
+- ✅ Human-readable (no special tools needed)
+- ✅ No external dependency (no GitHub account needed)
+- ✅ Good for solo projects or internal teams
+- ✅ Easy to track changes in pull requests
+- ✅ Lightweight and portable
+
+## Integration with git
+
+All `.scratch/` files are committed to git:
 ```bash
-gh issue list --label ready-for-agent
+git add .scratch/
+git commit -m "Add feature request: my-feature"
 ```
 
-## Issue lifecycle
-
-1. **New issue** → `needs-triage` label (default)
-2. **Under evaluation** → `needs-info` if more details needed, or keep `needs-triage`
-3. **Ready** → `ready-for-agent` (fully specified, agent-ready) or `ready-for-human` (requires human implementation)
-4. **Complete** → label removed or archived
-5. **Rejected** → `wontfix` label
-
-## External PRs
-
-When enabled, `/triage` will:
-- Pull external PRs into the issue queue
-- Apply triage labels to PRs like issues
-- Ignore PRs from collaborators (team members' in-flight PRs)
-- Distinguish request PRs from collaborative work PRs
+This creates a full audit trail of all issues and changes.

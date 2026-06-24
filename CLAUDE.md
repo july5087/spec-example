@@ -47,7 +47,7 @@ BidHub는 AI와 RAG 기반으로 SI 제안서 작성 프로세스를 자동화�
 
 ### Issue tracker
 
-GitHub Issues를 사용하며, 외부 PR도 이슈와 동일하게 트리에이지됩니다. See `docs/agents/issue-tracker.md`.
+로컬 마크다운으로 이슈를 `.scratch/<feature>/` 폴더에 저장합니다. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
